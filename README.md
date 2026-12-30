@@ -67,3 +67,11 @@ Dec 30 19:37:37 DESKTOP-NI5TE38 uvicorn[1688]: INFO:     Application startup com
 
 - Le seuil `max_memory_percent` est conservé en mémoire vive et revient à `80.0 %` après un redémarrage : persister cette configuration dans un fichier JSON ou une base SQLite.
 - Ajouter une capture d'écran de `/docs` (section `default` dépliée) pour illustrer la documentation interactive.
+
+## Extension client HTTP (`meteo.py`)
+
+Service secondaire qui consomme une API REST externe (Open-Meteo, sans clé API) : géocodage d'une ville puis récupération de la météo en temps réel avec seuil d'alerte froid et gestion d'erreurs (`404`, `502`).
+
+```
+
+Exemple d'appel : `GET http://127.0.0.1:8001/meteo/Lyon?seuil_froid=15`
